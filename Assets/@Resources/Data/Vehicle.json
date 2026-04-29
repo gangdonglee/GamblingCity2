@@ -1,0 +1,25 @@
+{
+    "items": [
+        {
+            "VehicleId": 3001,
+            "Name": "소형차",
+            "ModelKey": "",
+            "Price": 10000,
+            "Durability": 300
+        },
+        {
+            "VehicleId": 3002,
+            "Name": "중형차",
+            "ModelKey": "",
+            "Price": 100000,
+            "Durability": 300
+        },
+        {
+            "VehicleId": 3003,
+            "Name": "슈퍼카",
+            "ModelKey": "",
+            "Price": 1000000,
+            "Durability": 300
+        }
+    ]
+}

@@ -1,0 +1,169 @@
+{
+    "items": [
+        {
+            "SkillId": 5001,
+            "Skill": 1,
+            "Level": 1,
+            "Name": "설계자",
+            "Description": "원 페어, 투 페어 / 1명에게 분배",
+            "DetectChance": 0.20000000298023225,
+            "MaxUses": 0,
+            "DurationTurn": 0,
+            "CooldownTurn": 0
+        },
+        {
+            "SkillId": 5002,
+            "Skill": 1,
+            "Level": 2,
+            "Name": "미숙한 기술",
+            "Description": "트리플, 스트레이트 / 2명에게 분배",
+            "DetectChance": 0.20000000298023225,
+            "MaxUses": 0,
+            "DurationTurn": 0,
+            "CooldownTurn": 0
+        },
+        {
+            "SkillId": 5003,
+            "Skill": 1,
+            "Level": 3,
+            "Name": "익숙한 기술",
+            "Description": "백 스트레이트, 마운틴 / 3명에게 분배",
+            "DetectChance": 0.20000000298023225,
+            "MaxUses": 0,
+            "DurationTurn": 0,
+            "CooldownTurn": 0
+        },
+        {
+            "SkillId": 5004,
+            "Skill": 1,
+            "Level": 4,
+            "Name": "고 난이도 기술",
+            "Description": "플러쉬, 풀 하우스 / 4명에게 분배",
+            "DetectChance": 0.20000000298023225,
+            "MaxUses": 0,
+            "DurationTurn": 0,
+            "CooldownTurn": 0
+        },
+        {
+            "SkillId": 5005,
+            "Skill": 1,
+            "Level": 5,
+            "Name": "전설적인 기술",
+            "Description": "포 카드, 스트레이트 플러쉬",
+            "DetectChance": 0.20000000298023225,
+            "MaxUses": 0,
+            "DurationTurn": 0,
+            "CooldownTurn": 0
+        },
+        {
+            "SkillId": 5006,
+            "Skill": 2,
+            "Level": 1,
+            "Name": "관전자",
+            "Description": "카드 1장 숨김, 1턴 지속",
+            "DetectChance": 0.10000000149011612,
+            "MaxUses": 0,
+            "DurationTurn": 1,
+            "CooldownTurn": 2
+        },
+        {
+            "SkillId": 5007,
+            "Skill": 2,
+            "Level": 2,
+            "Name": "미미한 힘",
+            "Description": "2턴 지속",
+            "DetectChance": 0.10000000149011612,
+            "MaxUses": 0,
+            "DurationTurn": 2,
+            "CooldownTurn": 2
+        },
+        {
+            "SkillId": 5008,
+            "Skill": 2,
+            "Level": 3,
+            "Name": "부족한 힘",
+            "Description": "3턴 지속",
+            "DetectChance": 0.10000000149011612,
+            "MaxUses": 0,
+            "DurationTurn": 3,
+            "CooldownTurn": 1
+        },
+        {
+            "SkillId": 5009,
+            "Skill": 2,
+            "Level": 4,
+            "Name": "충분한 힘",
+            "Description": "5턴 지속",
+            "DetectChance": 0.10000000149011612,
+            "MaxUses": 0,
+            "DurationTurn": 5,
+            "CooldownTurn": 1
+        },
+        {
+            "SkillId": 5010,
+            "Skill": 2,
+            "Level": 5,
+            "Name": "달인의 힘",
+            "Description": "무한 지속",
+            "DetectChance": 0.10000000149011612,
+            "MaxUses": 0,
+            "DurationTurn": -1,
+            "CooldownTurn": -1
+        },
+        {
+            "SkillId": 5011,
+            "Skill": 3,
+            "Level": 1,
+            "Name": "마술사",
+            "Description": "2판 / 1번 사용",
+            "DetectChance": 0.30000001192092898,
+            "MaxUses": 1,
+            "DurationTurn": 2,
+            "CooldownTurn": 0
+        },
+        {
+            "SkillId": 5012,
+            "Skill": 3,
+            "Level": 2,
+            "Name": "조잡한 문양의 카드",
+            "Description": "3판 지속",
+            "DetectChance": 0.30000001192092898,
+            "MaxUses": 0,
+            "DurationTurn": 3,
+            "CooldownTurn": 0
+        },
+        {
+            "SkillId": 5013,
+            "Skill": 3,
+            "Level": 3,
+            "Name": "익숙한 문양의 카드",
+            "Description": "4판 지속",
+            "DetectChance": 0.30000001192092898,
+            "MaxUses": 0,
+            "DurationTurn": 4,
+            "CooldownTurn": 0
+        },
+        {
+            "SkillId": 5014,
+            "Skill": 3,
+            "Level": 4,
+            "Name": "같은 문양의 카드",
+            "Description": "5판 지속",
+            "DetectChance": 0.30000001192092898,
+            "MaxUses": 0,
+            "DurationTurn": 5,
+            "CooldownTurn": 0
+        },
+        {
+            "SkillId": 5015,
+            "Skill": 3,
+            "Level": 5,
+            "Name": "주머니 옷",
+            "Description": "5판 지속, 4번 사용",
+            "DetectChance": 0.30000001192092898,
+            "MaxUses": 4,
+            "DurationTurn": 5,
+            "CooldownTurn": 0
+        }
+    ]
+}

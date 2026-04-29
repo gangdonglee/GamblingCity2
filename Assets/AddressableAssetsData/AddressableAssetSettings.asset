@@ -47,6 +47,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 6c2b6262c3010784a9e4afc7fd81fb09, type: 2}
   - {fileID: 11400000, guid: cc772bee073e1b24bab39e06182db186, type: 2}
   - {fileID: 11400000, guid: 9237cc5a5267aae4c8c24414f057b723, type: 2}
+  - {fileID: 11400000, guid: b6134a116c799a848af970d14cdbc585, type: 2}
   m_BuildSettings:
     m_CompileScriptsInVirtualMode: 0
     m_CleanupStreamingAssetsAfterBuilds: 1

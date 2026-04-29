@@ -16,10 +16,24 @@ public class PokerGame : IGamblingGame
     int _bettingRound;
     EBettingAction _lastAction = EBettingAction.None;
 
+    // 기획서 §3.11 #5: NPC 결정 최소 0.5초 대기 (UI에 "계산 중" 인디케이터 표시용).
+    PokerSeat _pendingAISeat;
+    float _aiThinkTimer;
+    public bool IsAIThinking => _pendingAISeat != null;
+
     public IReadOnlyList<PokerSeat> Seats => _seats;
     public long Pot => _pot;
+    public int  BettingRound => _bettingRound;
 
     public PokerSeat PlayerSeat => _seats.Find(s => s.IsHumanPlayer);
+
+    // 기획서 §5.3 #5: 처음 겜블러 기준 2바퀴 전엔 더블/하프 가능, 2바퀴 뒤엔 콜/다이만.
+    public bool IsActionAllowed(EBettingAction action)
+    {
+        if (_bettingRound >= 2)
+            return action == EBettingAction.Call || action == EBettingAction.Die;
+        return true;
+    }
 
     public void Setup(IList<PokerSeat> seats)
     {
@@ -35,6 +49,8 @@ public class PokerGame : IGamblingGame
         _bettingRound = 0;
         _currentSeatIndex = 0;
         _lastAction = EBettingAction.None;
+        _pendingAISeat = null;
+        _aiThinkTimer = 0f;
 
         foreach (var s in _seats) s.Reset();
 
@@ -48,17 +64,37 @@ public class PokerGame : IGamblingGame
             s.AutoDiscardAndOpen();
 
         State = EGamblingState.Betting;
+
+        // 첫 좌석이 NPC면 디시전 텀 시작
+        var first = _seats[_currentSeatIndex];
+        if (first.IsHumanPlayer == false)
+            ScheduleAITurn(first);
     }
 
-    public void OnUpdate() { /* 입력 또는 AI 베팅 트리거는 외부에서 호출 */ }
+    public void OnUpdate()
+    {
+        if (_pendingAISeat == null) return;
+        _aiThinkTimer += Time.deltaTime;
+        if (_aiThinkTimer < MIN_DECISION_TIME) return;
 
-    public void OnExit() { State = EGamblingState.Closed; }
+        var seat = _pendingAISeat;
+        _pendingAISeat = null;
+        _aiThinkTimer = 0f;
+        ProcessAITurn(seat);
+    }
+
+    public void OnExit()
+    {
+        State = EGamblingState.Closed;
+        _pendingAISeat = null;
+    }
 
     /// <summary>플레이어 입력 → 베팅 진행.</summary>
     public void SubmitPlayerAction(EBettingAction action)
     {
         if (State != EGamblingState.Betting) return;
         if (_seats[_currentSeatIndex].IsHumanPlayer == false) return;
+        if (!IsActionAllowed(action)) return; // 후반 라운드에 더블/하프/올인 입력은 무시 (UI에서 비활성 권장)
 
         ApplyAction(_seats[_currentSeatIndex], action);
         AdvanceTurn();
@@ -111,10 +147,17 @@ public class PokerGame : IGamblingGame
                 if (s.IsFolded == false) s.Hand.Add(_deck.Draw());
         }
 
-        // NPC 차례면 자동 결정
+        // NPC 차례면 디시전 텀 후 자동 결정
         var current = _seats[_currentSeatIndex];
         if (current.IsHumanPlayer == false)
-            ProcessAITurn(current);
+            ScheduleAITurn(current);
+    }
+
+    void ScheduleAITurn(PokerSeat seat)
+    {
+        _pendingAISeat = seat;
+        _aiThinkTimer = 0f;
+        Managers.Event.Raise(EEventType.GamblingStateChanged); // UI에 "계산 중" 표시 트리거
     }
 
     void ProcessAITurn(PokerSeat seat)
@@ -124,6 +167,11 @@ public class PokerGame : IGamblingGame
         bool potHigh = _pot >= seat.StartMoney / 2;
 
         var decision = PokerBettingTable.Decide(seat.Hand.Count, potHigh, cat, _lastAction == EBettingAction.Half);
+
+        // 후반 라운드(2바퀴↑)에는 콜/다이만 허용 → 표 결과가 더블/하프/올인이면 폴백
+        if (!IsActionAllowed(decision))
+            decision = (seat.Money >= seat.MinCall) ? EBettingAction.Call : EBettingAction.Die;
+
         ApplyAction(seat, decision);
         AdvanceTurn();
     }
@@ -139,16 +187,19 @@ public class PokerGame : IGamblingGame
     {
         State = EGamblingState.Showdown;
 
+        // 동률 시 무늬/kicker로 풀이하기 위해 PokerHandResult 비교 사용
         PokerSeat winner = null;
-        EPokerHand bestRank = EPokerHand.None;
+        PokerHandResult bestResult = default;
+        bool first = true;
         foreach (var s in _seats)
         {
             if (s.IsFolded) continue;
-            var r = PokerHandEvaluator.Evaluate(s.Hand);
-            if (r > bestRank)
+            var r = PokerHandEvaluator.EvaluateDetailed(s.Hand);
+            if (first || r.CompareTo(bestResult) > 0)
             {
-                bestRank = r;
+                bestResult = r;
                 winner = s;
+                first = false;
             }
         }
 

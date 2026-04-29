@@ -29,12 +29,15 @@ public class DataManager
 
     void LoadDic<T>(string sheetName, Dictionary<int, T> dic, Func<T, int> keySelector)
     {
-        var ta = Managers.Resource.Load<TextAsset>(sheetName);
-        if (ta == null)
+        // Addressables 키 사전 확인 — 시트 미생성은 정상 상태이므로 조용히 skip.
+        if (!Managers.Resource.HasAsset<TextAsset>(sheetName))
         {
-            Debug.LogWarning($"[DataManager] {sheetName}.json not found (run Tools/Sheets/Import All)");
+            Debug.Log($"[DataManager] {sheetName} sheet not registered (skipped)");
             return;
         }
+
+        var ta = Managers.Resource.Load<TextAsset>(sheetName);
+        if (ta == null) return;
 
         var list = JsonHelper.FromJson<T>(ta.text);
         dic.Clear();

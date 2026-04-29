@@ -1,0 +1,31 @@
+{
+    "items": [
+        {
+            "HouseId": 4001,
+            "Name": "콜 구역 빈부집",
+            "Grade": 1,
+            "Price": 3000,
+            "GarageMaxSlots": 1,
+            "SafeMaxMoney": 3000,
+            "Zone": 1
+        },
+        {
+            "HouseId": 4002,
+            "Name": "하프 구역 중상집",
+            "Grade": 2,
+            "Price": 50000,
+            "GarageMaxSlots": 3,
+            "SafeMaxMoney": 50000,
+            "Zone": 2
+        },
+        {
+            "HouseId": 4003,
+            "Name": "올인 구역 부유집",
+            "Grade": 3,
+            "Price": 1000000,
+            "GarageMaxSlots": 5,
+            "SafeMaxMoney": 1000000,
+            "Zone": 3
+        }
+    ]
+}

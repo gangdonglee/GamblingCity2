@@ -1,0 +1,52 @@
+{
+    "items": [
+        {
+            "VenueId": 6001,
+            "Name": "콜 구역 도박장 1",
+            "VenueType": 2,
+            "Difficulty": 1,
+            "Zone": 1,
+            "MinEntryMoney": 1000
+        },
+        {
+            "VenueId": 6002,
+            "Name": "콜 구역 프리 도박장",
+            "VenueType": 3,
+            "Difficulty": 4,
+            "Zone": 1,
+            "MinEntryMoney": 1000
+        },
+        {
+            "VenueId": 6003,
+            "Name": "하프 구역 도박장",
+            "VenueType": 2,
+            "Difficulty": 2,
+            "Zone": 2,
+            "MinEntryMoney": 10000
+        },
+        {
+            "VenueId": 6004,
+            "Name": "하프 구역 카지노",
+            "VenueType": 1,
+            "Difficulty": 2,
+            "Zone": 2,
+            "MinEntryMoney": 10000
+        },
+        {
+            "VenueId": 6005,
+            "Name": "올인 구역 도박장",
+            "VenueType": 2,
+            "Difficulty": 3,
+            "Zone": 3,
+            "MinEntryMoney": 100000
+        },
+        {
+            "VenueId": 6006,
+            "Name": "올인 구역 프리 도박장",
+            "VenueType": 3,
+            "Difficulty": 4,
+            "Zone": 3,
+            "MinEntryMoney": 100000
+        }
+    ]
+}

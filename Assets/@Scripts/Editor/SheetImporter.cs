@@ -36,8 +36,8 @@ public static class SheetImporter
             return;
         }
 
-        // ExcelDataReader는 닷넷 코어/스탠다드에서 CodePages 인코딩 등록 필요.
-        Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
+        // .xlsx (OOXML)만 사용. .xls/비-Unicode 쓰려면 System.Text.Encoding.CodePages 필요하지만
+        // 그 DLL이 System.Runtime.CompilerServices.Unsafe 의존성으로 Unity Mono와 충돌 → .xlsx만 쓰는 게 깔끔.
 
         Directory.CreateDirectory(Path.Combine(projectRoot, OUTPUT_DIR));
 

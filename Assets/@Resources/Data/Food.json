@@ -1,0 +1,32 @@
+{
+    "items": [
+        {
+            "FoodId": 1,
+            "Name": "핫도그",
+            "Type": 1,
+            "Price": 5,
+            "EffectDescription": "들킬 확률 1.2배 감소"
+        },
+        {
+            "FoodId": 2,
+            "Name": "햄버거",
+            "Type": 2,
+            "Price": 10,
+            "EffectDescription": "들킬 확률 1.3배 감소"
+        },
+        {
+            "FoodId": 3,
+            "Name": "스테이크",
+            "Type": 3,
+            "Price": 50,
+            "EffectDescription": "친밀도 상승 1.5배"
+        },
+        {
+            "FoodId": 4,
+            "Name": "칠면조 구이",
+            "Type": 4,
+            "Price": 1000,
+            "EffectDescription": "친밀도 상승 2.5배"
+        }
+    ]
+}

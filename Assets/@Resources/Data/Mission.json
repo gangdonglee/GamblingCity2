@@ -1,0 +1,52 @@
+{
+    "items": [
+        {
+            "MissionId": 2001,
+            "Type": 2,
+            "SenderName": "와투",
+            "ContentText": "쉬운 호구를 잡았어 작업하려면 이쪽으로 와 줘",
+            "RequiredEvaluation": 0,
+            "RewardMin": 10000,
+            "RewardMax": 15000,
+            "ProfitMinRate": 0.05000000074505806,
+            "ProfitMaxRate": 0.10000000149011612,
+            "TargetVenue": 2
+        },
+        {
+            "MissionId": 2002,
+            "Type": 2,
+            "SenderName": "와투",
+            "ContentText": "당신의 힘이 조금 필요한데 힘 좀 빌려줄 수 있어?",
+            "RequiredEvaluation": 100,
+            "RewardMin": 30000,
+            "RewardMax": 50000,
+            "ProfitMinRate": 0.10000000149011612,
+            "ProfitMaxRate": 0.15000000596046449,
+            "TargetVenue": 2
+        },
+        {
+            "MissionId": 2003,
+            "Type": 2,
+            "SenderName": "와투",
+            "ContentText": "배당금이 엄청나!! 너가 필요해 이쪽으로 와 줘",
+            "RequiredEvaluation": 200,
+            "RewardMin": 100000,
+            "RewardMax": 500000,
+            "ProfitMinRate": 0.15000000596046449,
+            "ProfitMaxRate": 0.20000000298023225,
+            "TargetVenue": 3
+        },
+        {
+            "MissionId": 2004,
+            "Type": 2,
+            "SenderName": "와투",
+            "ContentText": "자네의 힘이 필요해 수수료 좀 많이 줄 테니 작업 하자",
+            "RequiredEvaluation": 300,
+            "RewardMin": 1000000,
+            "RewardMax": 1500000,
+            "ProfitMinRate": 0.15000000596046449,
+            "ProfitMaxRate": 0.20000000298023225,
+            "TargetVenue": 3
+        }
+    ]
+}

@@ -10,6 +10,24 @@ public class ResourceManager
 
     #region Sync Load
 
+    // Addressables는 키 미존재 시 InvalidKeyException + 빨간 에러를 강제 출력하므로,
+    // 호출 전에 LoadResourceLocations로 사전 확인하면 조용히 skip 가능.
+    public bool HasAsset<T>(string key) where T : Object
+    {
+        try
+        {
+            var op = Addressables.LoadResourceLocationsAsync(key, typeof(T));
+            var locations = op.WaitForCompletion();
+            bool exists = locations != null && locations.Count > 0;
+            Addressables.Release(op);
+            return exists;
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
     public T Load<T>(string key) where T : Object
     {
         if (_resources.TryGetValue(key, out Object resource))

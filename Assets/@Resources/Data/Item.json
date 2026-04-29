@@ -1,0 +1,67 @@
+{
+    "items": [
+        {
+            "ItemId": 10001,
+            "Name": "반짝거리는 은반지",
+            "IconKey": "",
+            "Type": 1,
+            "Price": 200,
+            "MaxUses": 0,
+            "EffectDescription": "딜러로 카드 확인 +10%, 들킬 확률 +10%"
+        },
+        {
+            "ItemId": 10002,
+            "Name": "거울 같은 금반지",
+            "IconKey": "",
+            "Type": 1,
+            "Price": 300,
+            "MaxUses": 0,
+            "EffectDescription": "딜러로 카드 확인 +20%, 들킬 확률 +10%"
+        },
+        {
+            "ItemId": 10003,
+            "Name": "반짝거리는 라이터",
+            "IconKey": "",
+            "Type": 2,
+            "Price": 200,
+            "MaxUses": 2,
+            "EffectDescription": "딜러로 카드 확인 +30%, 들킬 확률 +10%, 사용 2회"
+        },
+        {
+            "ItemId": 10004,
+            "Name": "카드 주머니",
+            "IconKey": "",
+            "Type": 1,
+            "Price": 2000,
+            "MaxUses": 0,
+            "EffectDescription": "마술사 사용 횟수 +1"
+        },
+        {
+            "ItemId": 10005,
+            "Name": "수상한 장갑",
+            "IconKey": "",
+            "Type": 1,
+            "Price": 2000,
+            "MaxUses": 0,
+            "EffectDescription": "관전자 카드 +1, 설계자 성공 -10%"
+        },
+        {
+            "ItemId": 10006,
+            "Name": "관심 인형",
+            "IconKey": "",
+            "Type": 2,
+            "Price": 5000,
+            "MaxUses": 2,
+            "EffectDescription": "들킬 확률 -10%, 사용 2회"
+        },
+        {
+            "ItemId": 10007,
+            "Name": "독신주의자의 반지",
+            "IconKey": "",
+            "Type": 1,
+            "Price": 20000,
+            "MaxUses": 5,
+            "EffectDescription": "팀 결성 불가, 들킬 확률 0%, 사용 5회"
+        }
+    ]
+}

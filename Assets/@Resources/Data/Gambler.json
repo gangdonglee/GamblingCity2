@@ -1,0 +1,44 @@
+{
+    "items": [
+        {
+            "GamblerId": 1001,
+            "Name": "김도박",
+            "PortraitKey": "",
+            "Personality": 1,
+            "Level": 1,
+            "SkillPoints": 3
+        },
+        {
+            "GamblerId": 1002,
+            "Name": "이배짱",
+            "PortraitKey": "",
+            "Personality": 2,
+            "Level": 1,
+            "SkillPoints": 3
+        },
+        {
+            "GamblerId": 1003,
+            "Name": "박매력",
+            "PortraitKey": "",
+            "Personality": 3,
+            "Level": 2,
+            "SkillPoints": 6
+        },
+        {
+            "GamblerId": 1004,
+            "Name": "최정직",
+            "PortraitKey": "",
+            "Personality": 4,
+            "Level": 2,
+            "SkillPoints": 6
+        },
+        {
+            "GamblerId": 1005,
+            "Name": "강사기",
+            "PortraitKey": "",
+            "Personality": 5,
+            "Level": 3,
+            "SkillPoints": 9
+        }
+    ]
+}

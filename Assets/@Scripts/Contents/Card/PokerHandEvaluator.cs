@@ -2,93 +2,73 @@ using System.Collections.Generic;
 using System.Linq;
 using static Define;
 
-/// <summary>
-/// 기획서 포커 족보 평가기. 카드 배열을 받아 EPokerHand 등급을 산출.
-/// 무늬 서열: 스페이드 > 다이아 > 하트 > 클로버 (ECardSuit enum 순서가 곧 강함).
-/// </summary>
+// 평가 결과: 족보 + tiebreaker 배열 + 5장 베스트 조합의 최강 무늬.
+// 비교 우선순위: Rank > Tiebreakers (lexicographic) > HighestSuit (Spade=0이 강함).
+public readonly struct PokerHandResult : System.IComparable<PokerHandResult>
+{
+    public readonly EPokerHand Rank;
+    public readonly int[] Tiebreakers;       // A=14로 인코딩 (백스트레이트는 top=5만 들어감)
+    public readonly ECardSuit HighestSuit;   // 5장 중 가장 강한 무늬
+
+    public PokerHandResult(EPokerHand rank, int[] tiebreakers, ECardSuit highestSuit)
+    {
+        Rank = rank;
+        Tiebreakers = tiebreakers ?? System.Array.Empty<int>();
+        HighestSuit = highestSuit;
+    }
+
+    public int CompareTo(PokerHandResult other)
+    {
+        int c = ((int)Rank).CompareTo((int)other.Rank);
+        if (c != 0) return c;
+
+        int min = System.Math.Min(Tiebreakers.Length, other.Tiebreakers.Length);
+        for (int i = 0; i < min; i++)
+        {
+            c = Tiebreakers[i].CompareTo(other.Tiebreakers[i]);
+            if (c != 0) return c;
+        }
+
+        // 무늬: Spade(0) > Diamond(1) > Heart(2) > Club(3). 작을수록 강함이라 부호 반전.
+        return -((int)HighestSuit).CompareTo((int)other.HighestSuit);
+    }
+
+    public override string ToString()
+        => $"{Rank}[{string.Join(",", Tiebreakers)}|{HighestSuit}]";
+}
+
+// 기획서 §5.2 13족보 평가. 7장까지 받으면 5장 베스트 조합 선택.
 public static class PokerHandEvaluator
 {
-    public static EPokerHand Evaluate(IList<Card> cards)
+    public static EPokerHand Evaluate(IList<Card> cards) => EvaluateDetailed(cards).Rank;
+
+    public static int Compare(IList<Card> a, IList<Card> b)
+        => EvaluateDetailed(a).CompareTo(EvaluateDetailed(b));
+
+    public static PokerHandResult EvaluateDetailed(IList<Card> cards)
     {
-        if (cards == null || cards.Count == 0) return EPokerHand.Top;
+        if (cards == null || cards.Count == 0)
+            return new PokerHandResult(EPokerHand.Top, System.Array.Empty<int>(), ECardSuit.Club);
 
-        // 5장 단위로 가능한 모든 조합 평가 후 최강 반환 (간이 구현)
-        if (cards.Count <= 5)
-            return EvaluateFive(cards);
+        if (cards.Count < 5)
+            return EvaluateUnder5(cards);
 
-        EPokerHand best = EPokerHand.Top;
+        PokerHandResult best = default;
+        bool first = true;
         var indices = Enumerable.Range(0, cards.Count).ToArray();
         foreach (var combo in Combinations(indices, 5))
         {
             var subset = combo.Select(i => cards[i]).ToList();
-            var rank = EvaluateFive(subset);
-            if (rank > best) best = rank;
+            var r = EvaluateFive(subset);
+            if (first || r.CompareTo(best) > 0)
+            {
+                best = r;
+                first = false;
+            }
         }
         return best;
     }
 
-    static EPokerHand EvaluateFive(IList<Card> hand)
-    {
-        if (hand.Count < 5) return EvaluateUnder5(hand);
-
-        var ranks = hand.Select(c => c.RankValue).OrderBy(v => v).ToList();
-        bool flush     = hand.All(c => c.Suit == hand[0].Suit);
-        bool straight  = IsStraight(ranks, out bool backStraight, out bool mountain);
-
-        var groups = ranks.GroupBy(r => r).Select(g => g.Count()).OrderByDescending(c => c).ToList();
-
-        if (flush && straight && mountain && IsRoyal(ranks)) return EPokerHand.RoyalStraightFlush;
-        if (flush && straight && backStraight)               return EPokerHand.BackStraightFlush;
-        if (flush && straight)                               return EPokerHand.StraightFlush;
-        if (groups[0] == 4)                                  return EPokerHand.FourCard;
-        if (groups[0] == 3 && groups[1] == 2)                return EPokerHand.FullHouse;
-        if (flush)                                           return EPokerHand.Flush;
-        if (mountain)                                        return EPokerHand.Mountain;
-        if (backStraight)                                    return EPokerHand.BackStraight;
-        if (straight)                                        return EPokerHand.Straight;
-        if (groups[0] == 3)                                  return EPokerHand.Triple;
-        if (groups[0] == 2 && groups[1] == 2)                return EPokerHand.TwoPair;
-        if (groups[0] == 2)                                  return EPokerHand.OnePair;
-        return EPokerHand.Top;
-    }
-
-    static EPokerHand EvaluateUnder5(IList<Card> hand)
-    {
-        var groups = hand.GroupBy(c => c.Rank).Select(g => g.Count()).OrderByDescending(c => c).ToList();
-        if (groups.Count > 0 && groups[0] >= 3) return EPokerHand.Triple;
-        if (groups.Count > 1 && groups[0] == 2 && groups[1] == 2) return EPokerHand.TwoPair;
-        if (groups.Count > 0 && groups[0] == 2) return EPokerHand.OnePair;
-        return EPokerHand.Top;
-    }
-
-    static bool IsStraight(List<int> sorted, out bool backStraight, out bool mountain)
-    {
-        backStraight = false;
-        mountain = false;
-
-        // 백스트레이트: A,2,3,4,5
-        if (sorted.SequenceEqual(new[] { 1, 2, 3, 4, 5 }))
-        {
-            backStraight = true;
-            return true;
-        }
-        // 마운틴: 10,J,Q,K,A
-        if (sorted.SequenceEqual(new[] { 1, 10, 11, 12, 13 }))
-        {
-            mountain = true;
-            return true;
-        }
-        for (int i = 1; i < sorted.Count; i++)
-            if (sorted[i] != sorted[i - 1] + 1) return false;
-        return true;
-    }
-
-    static bool IsRoyal(List<int> sorted)
-    {
-        return sorted.SequenceEqual(new[] { 1, 10, 11, 12, 13 });
-    }
-
-    /// <summary>족보 → 카테고리(낮은판돈/높은판돈 확률표 인덱싱용).</summary>
     public static EPokerHandCategory GetCategory(EPokerHand hand)
     {
         switch (hand)
@@ -109,6 +89,104 @@ public static class PokerHandEvaluator
         }
         return EPokerHandCategory.NoMade;
     }
+
+    // --- 내부 ---
+
+    static int AceTo14(int rank) => rank == 1 ? 14 : rank;
+
+    static PokerHandResult EvaluateFive(IList<Card> hand)
+    {
+        var raw = hand.Select(c => (int)c.Rank).OrderBy(v => v).ToList();
+        bool flush = hand.All(c => c.Suit == hand[0].Suit);
+        bool straight = IsStraight(raw, out bool back, out bool mountain);
+        ECardSuit highestSuit = hand.Min(c => c.Suit);
+
+        // 그룹: count 내림차순, 동일 카운트 내에서는 rank 내림차순(A=14 기준)
+        var groups = hand.GroupBy(c => (int)c.Rank)
+                         .Select(g => new { Rank = AceTo14(g.Key), Count = g.Count() })
+                         .OrderByDescending(g => g.Count)
+                         .ThenByDescending(g => g.Rank)
+                         .ToList();
+
+        if (flush && straight && mountain && IsRoyal(raw))
+            return new PokerHandResult(EPokerHand.RoyalStraightFlush, new[] { 14 }, highestSuit);
+        if (flush && straight && back)
+            return new PokerHandResult(EPokerHand.BackStraightFlush, new[] { 5 }, highestSuit);
+        if (flush && straight)
+            return new PokerHandResult(EPokerHand.StraightFlush, new[] { raw.Last() }, highestSuit);
+        if (groups[0].Count == 4)
+            return new PokerHandResult(EPokerHand.FourCard, new[] { groups[0].Rank, groups[1].Rank }, highestSuit);
+        if (groups[0].Count == 3 && groups[1].Count == 2)
+            return new PokerHandResult(EPokerHand.FullHouse, new[] { groups[0].Rank, groups[1].Rank }, highestSuit);
+        if (flush)
+        {
+            var tb = raw.Select(AceTo14).OrderByDescending(v => v).ToArray();
+            return new PokerHandResult(EPokerHand.Flush, tb, highestSuit);
+        }
+        if (mountain)
+            return new PokerHandResult(EPokerHand.Mountain, new[] { 14 }, highestSuit);
+        if (back)
+            return new PokerHandResult(EPokerHand.BackStraight, new[] { 5 }, highestSuit);
+        if (straight)
+            return new PokerHandResult(EPokerHand.Straight, new[] { raw.Last() }, highestSuit);
+        if (groups[0].Count == 3)
+        {
+            var tb = new[] { groups[0].Rank, groups[1].Rank, groups[2].Rank };
+            return new PokerHandResult(EPokerHand.Triple, tb, highestSuit);
+        }
+        if (groups[0].Count == 2 && groups[1].Count == 2)
+            return new PokerHandResult(EPokerHand.TwoPair, new[] { groups[0].Rank, groups[1].Rank, groups[2].Rank }, highestSuit);
+        if (groups[0].Count == 2)
+            return new PokerHandResult(EPokerHand.OnePair, new[] { groups[0].Rank, groups[1].Rank, groups[2].Rank, groups[3].Rank }, highestSuit);
+
+        var topTb = raw.Select(AceTo14).OrderByDescending(v => v).ToArray();
+        return new PokerHandResult(EPokerHand.Top, topTb, highestSuit);
+    }
+
+    static PokerHandResult EvaluateUnder5(IList<Card> hand)
+    {
+        // 4장 이하: 페어/투페어/트리플만 의미 있음 (스트레이트/플러시 불가)
+        ECardSuit highestSuit = hand.Min(c => c.Suit);
+        var groups = hand.GroupBy(c => (int)c.Rank)
+                         .Select(g => new { Rank = AceTo14(g.Key), Count = g.Count() })
+                         .OrderByDescending(g => g.Count)
+                         .ThenByDescending(g => g.Rank)
+                         .ToList();
+
+        if (groups[0].Count >= 3)
+        {
+            var tb = new List<int> { groups[0].Rank };
+            for (int i = 1; i < groups.Count; i++) tb.Add(groups[i].Rank);
+            return new PokerHandResult(EPokerHand.Triple, tb.ToArray(), highestSuit);
+        }
+        if (groups.Count > 1 && groups[0].Count == 2 && groups[1].Count == 2)
+        {
+            var tb = new List<int> { groups[0].Rank, groups[1].Rank };
+            if (groups.Count > 2) tb.Add(groups[2].Rank);
+            return new PokerHandResult(EPokerHand.TwoPair, tb.ToArray(), highestSuit);
+        }
+        if (groups[0].Count == 2)
+        {
+            var tb = new List<int> { groups[0].Rank };
+            for (int i = 1; i < groups.Count; i++) tb.Add(groups[i].Rank);
+            return new PokerHandResult(EPokerHand.OnePair, tb.ToArray(), highestSuit);
+        }
+        var topTb = hand.Select(c => AceTo14((int)c.Rank)).OrderByDescending(v => v).ToArray();
+        return new PokerHandResult(EPokerHand.Top, topTb, highestSuit);
+    }
+
+    static bool IsStraight(List<int> sorted, out bool back, out bool mountain)
+    {
+        back = false;
+        mountain = false;
+        if (sorted.SequenceEqual(new[] { 1, 2, 3, 4, 5 }))    { back = true; return true; }
+        if (sorted.SequenceEqual(new[] { 1, 10, 11, 12, 13 })){ mountain = true; return true; }
+        for (int i = 1; i < sorted.Count; i++)
+            if (sorted[i] != sorted[i - 1] + 1) return false;
+        return true;
+    }
+
+    static bool IsRoyal(List<int> sorted) => sorted.SequenceEqual(new[] { 1, 10, 11, 12, 13 });
 
     static IEnumerable<int[]> Combinations(int[] arr, int k)
     {
