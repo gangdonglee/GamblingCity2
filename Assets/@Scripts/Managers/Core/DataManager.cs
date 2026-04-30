@@ -29,13 +29,8 @@ public class DataManager
 
     void LoadDic<T>(string sheetName, Dictionary<int, T> dic, Func<T, int> keySelector)
     {
-        // Addressables 키 사전 확인 — 시트 미생성은 정상 상태이므로 조용히 skip.
-        if (!Managers.Resource.HasAsset<TextAsset>(sheetName))
-        {
-            Debug.Log($"[DataManager] {sheetName} sheet not registered (skipped)");
-            return;
-        }
-
+        // 미등록 키는 ResourceManager.Load 내부 try/catch로 null 반환.
+        // (사전체크용 LoadResourceLocationsAsync.WaitForCompletion 은 Editor Play 진입 시 데드락 유발 → 사용 금지)
         var ta = Managers.Resource.Load<TextAsset>(sheetName);
         if (ta == null) return;
 
