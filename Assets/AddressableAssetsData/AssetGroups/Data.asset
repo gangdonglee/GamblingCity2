@@ -26,37 +26,44 @@ MonoBehaviour:
   - m_GUID: 46519b682ae457648b65dfc604622777
     m_Address: Item
     m_ReadOnly: 0
-    m_SerializedLabels: []
+    m_SerializedLabels:
+    - default
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 001a4dcd6731db44cb319d4dbbccb13c
     m_Address: Gambler
     m_ReadOnly: 0
-    m_SerializedLabels: []
+    m_SerializedLabels:
+    - default
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 5f8b7ce42a638fc4d88dace1f87eeec5
     m_Address: Mission
     m_ReadOnly: 0
-    m_SerializedLabels: []
+    m_SerializedLabels:
+    - default
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 63551d53c2ec1a749972a75d0f2b830f
     m_Address: Vehicle
     m_ReadOnly: 0
-    m_SerializedLabels: []
+    m_SerializedLabels:
+    - default
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 18b77a4403e112548a21e49cd772b61b
     m_Address: House
     m_ReadOnly: 0
-    m_SerializedLabels: []
+    m_SerializedLabels:
+    - default
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: f0ba2c7a1ac35044ab55a868547dbd3e
     m_Address: Skill
     m_ReadOnly: 0
-    m_SerializedLabels: []
+    m_SerializedLabels:
+    - default
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 41360d1aeda206747bdfa428eb034385
     m_Address: Venue
     m_ReadOnly: 0
-    m_SerializedLabels: []
+    m_SerializedLabels:
+    - default
     FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: 0dd7b35fa57686a439edadf680d795e2, type: 2}

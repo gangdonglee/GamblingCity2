@@ -23,6 +23,18 @@ MonoBehaviour:
     m_SerializedLabels:
     - default
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0491ecd8cb288654d97af67008d67127
+    m_Address: UI_CardItem
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a0e70d380e66b684b92aee7b5787e93f
+    m_Address: UI_GamblingPopup
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - default
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: 0dd7b35fa57686a439edadf680d795e2, type: 2}
   m_SchemaSet:

@@ -21,6 +21,7 @@ public struct Card
 
     public override string ToString()
     {
+        // 무늬: Segoe UI Symbol fallback 등록 후 정상 표시 (Tools > Gambling > Setup Symbol Font).
         string suit = Suit switch
         {
             ECardSuit.Spade   => "♠",

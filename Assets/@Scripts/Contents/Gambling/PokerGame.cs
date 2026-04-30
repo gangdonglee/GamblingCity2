@@ -24,8 +24,11 @@ public class PokerGame : IGamblingGame
     public IReadOnlyList<PokerSeat> Seats => _seats;
     public long Pot => _pot;
     public int  BettingRound => _bettingRound;
+    public int  CurrentSeatIndex => _currentSeatIndex;
 
     public PokerSeat PlayerSeat => _seats.Find(s => s.IsHumanPlayer);
+    public PokerSeat CurrentSeat => _seats.Count > 0 ? _seats[_currentSeatIndex] : null;
+    public bool      IsPlayerTurn => State == EGamblingState.Betting && CurrentSeat != null && CurrentSeat.IsHumanPlayer && !IsAIThinking;
 
     // 기획서 §5.3 #5: 처음 겜블러 기준 2바퀴 전엔 더블/하프 가능, 2바퀴 뒤엔 콜/다이만.
     public bool IsActionAllowed(EBettingAction action)
@@ -74,7 +77,8 @@ public class PokerGame : IGamblingGame
     public void OnUpdate()
     {
         if (_pendingAISeat == null) return;
-        _aiThinkTimer += Time.deltaTime;
+        // 팝업 열렸을 때 timeScale=0이라 unscaledDeltaTime 사용
+        _aiThinkTimer += Time.unscaledDeltaTime;
         if (_aiThinkTimer < MIN_DECISION_TIME) return;
 
         var seat = _pendingAISeat;
